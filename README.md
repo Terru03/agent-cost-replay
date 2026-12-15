@@ -41,6 +41,7 @@ Use one source per file. Supply a UTF-8 JSON object, a JSON array of events or o
 **Coverage matters.** The CLI reports inputs used, ignored events, duplicate events and records without a request ID. An absent optional token field contributes zero. A missing required count, inconsistent split, negative count or unsafe integer stops replay. Use a complete export. A partial capture can miss usage outside the supported final events.
 
 - Native event keys are Claude result `uuid` and Grok `requestId`. If unavailable, you may add a distinct `replay_id` string per independent record. Equal key and token vector count once. Conflicting vectors fail. Equal amounts alone do not identify duplicates.
+- On the development branch, Gemini records with the same `replay_id` must also agree on `session_id`, including whether it is present. Use a different replay ID for each independent export.
 - Anonymous records count independently. Codex events commonly lack an ID. Avoid concatenating overlapping exports. Session IDs are never treated as request IDs. Repeated Gemini session snapshots are rejected to prevent summing cumulative totals.
 - See the upstream [Codex events](https://github.com/openai/codex/blob/main/codex-rs/exec/src/exec_events.rs), [OpenAI cache categories](https://developers.openai.com/api/docs/guides/prompt-caching/), [Claude cache accounting](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and [Gemini token counters](https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/telemetry/uiTelemetry.ts) for the underlying conventions.
 
@@ -75,6 +76,6 @@ Import `agent-cost-replay/browser` for the same pure functions. `compare({source
 
 ## Verification
 
-Unit tests exercise all four formats with synthetic events. An optional [compatibility test](checks/gemini-core.mjs) uses Gemini CLI Core 0.73.0 to aggregate three synthetic events across two models, serialize them and check all 2,794 tokens. No model requests or credentials are needed. This is a maintainer-run test. See [Contributing](CONTRIBUTING.md) to reproduce it.
+Unit tests exercise all four formats with synthetic events. An optional [compatibility test](https://github.com/sonnypyo/agent-cost-replay/blob/main/checks/gemini-core.mjs) uses Gemini CLI Core 0.73.0 to aggregate three synthetic events across two models, serialize them and check all 2,794 tokens. No model requests or credentials are needed. This is a maintainer-run test. See [Contributing](CONTRIBUTING.md) to reproduce it.
 
 Independent project under the [MIT license](LICENSE). No vendor endorsement is implied.

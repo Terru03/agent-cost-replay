@@ -112,6 +112,22 @@ test('multiple cumulative session snapshots are rejected, distinct sessions are 
   invalid('gemini', gemini, gemini);
   assert.equal(from('gemini', gemini, { ...gemini, session_id: 'b' }).totalTokens, 66);
 });
+test('manual IDs cannot hide conflicting Gemini sessions or invalid session IDs', () => {
+  const event = { ...gemini, replay_id: 'one' };
+  const replay = from('gemini', event, event);
+  assert.equal(replay.totalTokens, 33);
+  assert.equal(replay.stats.duplicates, 1);
+  for (const session_id of ['other', '  ', 1, null, undefined]) {
+    invalid('gemini', event, { ...event, session_id });
+  }
+  invalid('gemini', { ...event, session_id: undefined }, event);
+  invalid('gemini', { ...event, session_id: '   ' });
+  const second = { ...event, session_id: 'private-session' };
+  assert.throws(
+    () => from('gemini', event, second),
+    (e) => e instanceof ReplayError && !e.message.includes('private-session'),
+  );
+});
 test('token-equivalent records without request IDs may be independent', () => {
   const a = { ...result, session_id: 'shared' };
   assert.equal(from('claude', a, a).totalTokens, 170);

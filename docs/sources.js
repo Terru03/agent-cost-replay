@@ -144,23 +144,26 @@ export function readUsage(source, text) {
         stats.ignored++;
         continue;
       }
+      const session = source === 'gemini' ? record.session_id ?? null : null;
+      if (session !== null && (typeof session !== 'string' || !session.trim()))
+        fail('Invalid session ID.');
       const id = identifier(record, source);
       if (id === null) stats.unkeyed++;
       else {
-        const vector = JSON.stringify(tokens);
+        const vector = JSON.stringify([session, tokens]);
         if (seen.has(id)) {
-          if (seen.get(id) !== vector) fail('Repeated event ID with conflicting token counts.');
+          if (seen.get(id) !== vector)
+            fail('Repeated event ID with conflicting token counts or session identity.');
           stats.duplicates++;
           continue;
         }
         seen.set(id, vector);
       }
       // Resumed Gemini runs can each contain cumulative session totals.
-      if (source === 'gemini' && record.session_id != null) {
-        if (typeof record.session_id !== 'string' || !record.session_id) fail('Invalid session ID.');
-        if (sessions.has(record.session_id))
+      if (session !== null) {
+        if (sessions.has(session))
           fail('Overlapping Gemini session snapshots. Keep only one final export per session.');
-        sessions.add(record.session_id);
+        sessions.add(session);
       }
       add(counts, tokens);
       stats.used++;

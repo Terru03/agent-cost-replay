@@ -98,6 +98,17 @@ try {
     await page.click('#open');
     await page.click('#apply');
     assert.match(await page.innerText('#failure'), /export/);
+    await page.selectOption('#source', 'gemini');
+    const snapshot = {
+      replay_id: 'PRIVATE-REPLAY',
+      session_id: 'PRIVATE-A',
+      stats: { models: { x: { tokens: { prompt: 1, candidates: 2 } } } },
+    };
+    await page.fill('#paste', JSON.stringify([snapshot, { ...snapshot, session_id: 'PRIVATE-B' }]));
+    await page.click('#apply');
+    assert.match(await page.innerText('#failure'), /conflicting/);
+    assert.doesNotMatch(await page.innerText('#failure'), /PRIVATE/);
+    assert.equal(await page.innerText('#tokens'), '265,000 tokens');
     await page.selectOption('#source', 'grok');
     await page.click('#fill');
     await page.click('#apply');
