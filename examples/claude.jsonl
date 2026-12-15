@@ -1,0 +1,2 @@
+{"type":"assistant","message":{"usage":{"input_tokens":60000,"output_tokens":7000}}}
+{"type":"result","uuid":"synthetic-result-1","usage":{"input_tokens":83000,"cache_read_input_tokens":144000,"cache_creation_input_tokens":20000,"output_tokens":27000},"modelUsage":{"sample-agent":{"inputTokens":83000,"outputTokens":27000}}}

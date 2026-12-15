@@ -1,0 +1,1 @@
+{"session_id":"synthetic-session","stats":{"models":{"sample-fast":{"tokens":{"prompt":175000,"input":45000,"cached":130000,"candidates":22000,"thoughts":7000,"tool":4000,"total":208000}},"sample-small":{"tokens":{"prompt":36000,"input":26000,"cached":10000,"candidates":4000,"thoughts":2000,"tool":0,"total":42000}}}}}

@@ -1,0 +1,52 @@
+{
+  "name": "agent-cost-replay",
+  "version": "0.1.0",
+  "description": "Compare two sets of token rates against the same local usage records, trace cache accounting and detect duplicate events offline.",
+  "license": "MIT",
+  "type": "module",
+  "repository": "github:sonnypyo/agent-cost-replay",
+  "homepage": "https://sonnypyo.github.io/agent-cost-replay/",
+  "keywords": [
+    "llm",
+    "token-usage",
+    "developer-tools",
+    "cost-estimation",
+    "cli",
+    "codex",
+    "claude-code",
+    "gemini-cli",
+    "offline-first",
+    "javascript",
+    "ai-agents"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./browser": "./docs/replay.js"
+  },
+  "bin": {
+    "agent-cost-replay": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "node checks/playground.mjs",
+    "demo": "node cli.js demo"
+  },
+  "files": [
+    "cli.js",
+    "index.js",
+    "lib",
+    "examples",
+    "docs/replay.js",
+    "docs/sources.js",
+    "docs/money.js",
+    "docs/example.js",
+    "README.ko.md",
+    "CONTRIBUTING.md"
+  ],
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

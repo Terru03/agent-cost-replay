@@ -1,0 +1,3 @@
+{"type":"thread.started","thread_id":"synthetic-thread"}
+{"type":"turn.completed","usage":{"input_tokens":150000,"cached_input_tokens":92000,"cache_write_input_tokens":14000,"output_tokens":21000,"reasoning_output_tokens":8000}}
+{"type":"turn.completed","usage":{"input_tokens":78000,"cached_input_tokens":52000,"cache_write_input_tokens":2000,"output_tokens":16000,"reasoning_output_tokens":6500}}

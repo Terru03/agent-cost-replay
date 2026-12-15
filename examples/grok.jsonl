@@ -1,0 +1,2 @@
+{"stopReason":"end_turn","requestId":"sample-1","usage":{"input_tokens":96000,"cache_read_input_tokens":155000,"cache_creation_input_tokens":0,"output_tokens":39000,"reasoning_tokens":15000,"total_tokens":290000}}
+{"stopReason":"end_turn","requestId":"sample-1","usage":{"input_tokens":96000,"cache_read_input_tokens":155000,"cache_creation_input_tokens":0,"output_tokens":39000,"reasoning_tokens":15000,"total_tokens":290000}}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare token prices using the same local Codex, Claude Code, Gemini CLI or Grok export. No account, usage uploads or live pricing feed."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Agent Cost Replay · Compare two rate cards</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand"><img src="mark.svg" alt="" width="36" height="36" />Agent Cost Replay</div>
+        <nav>
+          <a href="https://github.com/sonnypyo/agent-cost-replay#input-formats">Formats</a
+          ><a href="https://github.com/sonnypyo/agent-cost-replay">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1>Compare token costs</h1>
+          <p>Replay one run at two sets of rates. Your data stays in this browser tab.</p>
+        </div>
+        <button type="button" id="open" class="primary">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 13V3m-4 4 4-4 4 4M3 13v4h14v-4" /></svg
+          >Load local export
+        </button>
+      </div>
+      <div class="sourcebar">
+        <span class="caption">Try a sample</span>
+        <div class="sources" role="group" aria-label="Use synthetic example">
+          <button data-source="codex" aria-pressed="true">Codex</button>
+          <button data-source="claude" aria-pressed="false">Claude Code</button>
+          <button data-source="gemini" aria-pressed="false">Gemini CLI</button>
+          <button data-source="grok" aria-pressed="false">Grok</button>
+        </div>
+        <span id="provenance"></span>
+      </div>
+      <div class="panels">
+        <section class="summary" aria-labelledby="result">
+          <div class="heading-small">
+            <h2 id="result">Cost estimate</h2>
+            <span class="caption" id="rateNote">Illustrative rates</span>
+          </div>
+          <div class="chart" aria-live="polite">
+            <div class="row"><span>Baseline</span><strong id="baseline">—</strong></div>
+            <progress
+              aria-label="Baseline cost relative to the higher cost"
+              id="barA"
+              max="1"
+              value="0"
+            ></progress>
+            <div class="row"><span>Alternative</span><strong id="alternative">—</strong></div>
+            <progress
+              aria-label="Alternative cost relative to the higher cost"
+              id="barB"
+              max="1"
+              value="0"
+            ></progress>
+            <div class="delta">
+              <div>
+                <div class="caption">Change per replay</div>
+                <strong id="delta">—</strong>
+              </div>
+              <span id="percent"></span>
+            </div>
+          </div>
+          <div class="quality">
+            <div class="heading-small">
+              <h3 id="sourceName">Usage</h3>
+              <strong id="tokens"></strong>
+            </div>
+            <div id="figures"></div>
+            <p id="note"></p>
+          </div>
+        </section>
+        <section class="prices" aria-labelledby="rates">
+          <div class="heading-small">
+            <h2 id="rates">Rate cards</h2>
+            <div class="card-tools">
+              <input
+                id="ratesFile"
+                type="file"
+                accept=".json,application/json"
+                hidden
+                aria-label="Rate card JSON"
+              />
+              <button id="import" class="text">Load rates</button>
+              <button id="reset" class="text">Reset</button>
+            </div>
+          </div>
+          <p class="muted">USD per million tokens. Edit any rate to recalculate.</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Tokens</th>
+                <th scope="col">Baseline</th>
+                <th scope="col">Alternative</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div id="notice" role="status"></div>
+          <div class="actions">
+            <button id="save" disabled>Save rates</button>
+            <button id="report" class="primary" disabled>
+              Export report<svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 3v10m-4-4 4 4 4-4M3 13v4h14v-4" />
+              </svg>
+            </button>
+          </div>
+        </section>
+      </div>
+      <noscript>Enable JavaScript to compare rates locally.</noscript>
+      <footer>
+        <span
+          >Scenario estimates exclude subscription fees and other charges. Sample rates are
+          invented.</span
+        >
+        <a href="https://github.com/sonnypyo/agent-cost-replay/blob/main/README.ko.md"
+          >한국어 안내 ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="heading-small">
+        <h2 id="dialogTitle">Load local usage</h2>
+        <button id="cancel" aria-label="Close">✕</button>
+      </div>
+      <p>
+        Use a JSON or JSONL export up to 8 MiB. Choose one file or paste your data. Nothing is uploaded.
+        Raw content is excluded from reports.
+      </p>
+      <label for="source">Export format</label>
+      <select id="source">
+        <option value="codex">Codex · exec --json</option>
+        <option value="claude">Claude Code · final result</option>
+        <option value="gemini">Gemini CLI · full JSON</option>
+        <option value="grok">Grok · headless JSON</option>
+      </select>
+      <label for="file">Choose a local file</label>
+      <input type="file" id="file" accept=".json,.jsonl,.ndjson,application/json" />
+      <label for="paste">Or paste JSON</label>
+      <textarea
+        id="paste"
+        placeholder="Paste a final usage record or event stream"
+        spellcheck="false"
+        autocorrect="off"
+        autocapitalize="off"
+        autocomplete="off"
+      ></textarea>
+      <p id="failure" role="alert"></p>
+      <div class="actions">
+        <button id="fill">Fill example</button><button id="apply" class="primary">Compare usage</button>
+      </div>
+    </dialog>
+  </body>
+</html>
