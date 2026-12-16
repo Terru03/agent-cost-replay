@@ -2,7 +2,7 @@
 
 Would cheaper output still save money if cache reads cost more? Price **the same observed token counts** under two rate cards. See exactly which categories changed the estimate and reproduce the comparison in CI.
 
-[Compare sample runs](https://sonnypyo.github.io/agent-cost-replay/) · [한국어](README.ko.md) · [Download](https://github.com/sonnypyo/agent-cost-replay/releases/tag/v0.1.0) · [Contribute](CONTRIBUTING.md)
+[Compare sample runs](https://sonnypyo.github.io/agent-cost-replay/) · [한국어](README.ko.md) · [Download](https://github.com/sonnypyo/agent-cost-replay/releases/tag/v0.1.1) · [Contribute](CONTRIBUTING.md)
 
 ![Two cost scenarios, category counts, and editable rates in the local playground](https://raw.githubusercontent.com/sonnypyo/agent-cost-replay/main/docs/preview.png)
 
@@ -13,11 +13,11 @@ The sample Codex run has 265,000 tokens. At the **invented** rates in [rates.jso
 Node.js 22+ and npm. The package has no runtime dependencies. Use a clean directory and verify the archive before installation.
 
 ```sh
-base=https://github.com/sonnypyo/agent-cost-replay/releases/download/v0.1.0
-curl -fsSLO "$base/agent-cost-replay-0.1.0.tgz"
+base=https://github.com/sonnypyo/agent-cost-replay/releases/download/v0.1.1
+curl -fsSLO "$base/agent-cost-replay-0.1.1.tgz"
 curl -fsSLO "$base/SHA256SUMS"
 shasum -a 256 -c SHA256SUMS
-npm install --ignore-scripts ./agent-cost-replay-0.1.0.tgz
+npm install --ignore-scripts ./agent-cost-replay-0.1.1.tgz
 
 replay=./node_modules/.bin/agent-cost-replay
 samples=node_modules/agent-cost-replay/examples

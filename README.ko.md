@@ -2,7 +2,7 @@
 
 같은 사용량을 두 요금표로 계산해 입력, 캐시 읽기·쓰기, 출력, 추론, 도구 입력이 비용에 어떻게 반영되는지 살펴봅니다.
 
-[데모](https://sonnypyo.github.io/agent-cost-replay/) · [설치 파일](https://github.com/sonnypyo/agent-cost-replay/releases/tag/v0.1.0) · [형식별 기준](README.md#input-formats) · [기여 방법](CONTRIBUTING.md)
+[데모](https://sonnypyo.github.io/agent-cost-replay/) · [설치 파일](https://github.com/sonnypyo/agent-cost-replay/releases/tag/v0.1.1) · [형식별 기준](README.md#input-formats) · [기여 방법](CONTRIBUTING.md)
 
 ## 1분 체험
 
@@ -18,11 +18,11 @@
 Node.js 22 이상과 npm을 준비하고 빈 폴더에서 실행합니다. 별도 계정이나 API 키가 필요하지 않습니다.
 
 ```sh
-base=https://github.com/sonnypyo/agent-cost-replay/releases/download/v0.1.0
-curl -fsSLO "$base/agent-cost-replay-0.1.0.tgz"
+base=https://github.com/sonnypyo/agent-cost-replay/releases/download/v0.1.1
+curl -fsSLO "$base/agent-cost-replay-0.1.1.tgz"
 curl -fsSLO "$base/SHA256SUMS"
 shasum -a 256 -c SHA256SUMS
-npm install --ignore-scripts ./agent-cost-replay-0.1.0.tgz
+npm install --ignore-scripts ./agent-cost-replay-0.1.1.tgz
 replay=./node_modules/.bin/agent-cost-replay
 samples=node_modules/agent-cost-replay/examples
 "$replay" demo
