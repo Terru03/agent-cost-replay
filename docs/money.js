@@ -21,6 +21,10 @@ export const isRecord = (value) => value !== null && typeof value === 'object' &
 function decimal(value, places, label) {
   if (typeof value !== 'string' || !/^(0|[1-9]\d{0,11})(\.\d+)?$/.test(value) || value.length > 25)
     throw new ReplayError(label + ' must be a non-negative decimal string with up to 12 whole digits.');
+  return units(value, places, label);
+}
+
+function units(value, places, label) {
   const [whole, fraction = ''] = value.split('.');
   if (fraction.length > places)
     throw new ReplayError(label + ' allows up to ' + places + ' decimal places.');
@@ -33,6 +37,13 @@ export function usd(units) {
   const digits = (units < 0n ? -units : units).toString().padStart(13, '0');
   const fraction = digits.slice(-12).replace(/0+$/, '').padEnd(2, '0');
   return sign + digits.slice(0, -12) + '.' + fraction;
+}
+
+export function categoryChange(baseline, alternative) {
+  if (baseline === null || alternative === null) return null;
+  // Report amounts can exceed the 12 whole digits allowed for input rates.
+  const delta = units(alternative, 12, 'Alternative') - units(baseline, 12, 'Baseline');
+  return (delta > 0n ? '+' : '') + usd(delta);
 }
 
 export function parseCards(cards) {

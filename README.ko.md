@@ -29,6 +29,8 @@ samples=node_modules/agent-cost-replay/examples
 "$replay" compare --source codex --rates "$samples/rates.json" "$samples/codex.jsonl" --max-usd 0.50 --format json
 ```
 
+개발 브랜치에서 `node cli.js demo --format markdown`을 실행하면 **Change (USD)** 열에 항목별 대안 비용에서 기준 비용을 뺀 값이 표시됩니다. Codex 예시에서는 캐시 읽기 비용이 0.036달러 늘고 일반 입력 비용이 0.0476달러 줄어듭니다. 사용한 항목의 단가가 빠지면 `unpriced`, 사용량이 0이면 `0.00`으로 표시합니다.
+
 ## 입력 파일
 
 한 파일에는 한 형식만 넣습니다. UTF-8 JSON 객체, 배열 또는 JSONL을 사용할 수 있습니다. 최대 8 MiB, 50,000건입니다.

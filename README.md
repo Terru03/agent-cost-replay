@@ -27,6 +27,8 @@ samples=node_modules/agent-cost-replay/examples
 
 The CLI reads two explicitly named files. It does not scan your home directory, run an agent, call a model or fetch prices. The [browser](https://sonnypyo.github.io/agent-cost-replay/) parses a selected file or pasted text locally. Use **Load rates** to reuse a rate card and **Save rates** to pass one to the CLI. The browser's initial prices are illustrative, even after you load a local export.
 
+On the development branch, run `node cli.js demo --format markdown` to see **Change (USD)**, the alternative cost minus the baseline for each category. In the Codex demo, cache reads cost $0.036 more and fresh input costs $0.0476 less. A used category with a missing rate shows `unpriced`. Unused categories show `0.00`.
+
 ## Input formats
 
 Use one source per file. Supply a UTF-8 JSON object, a JSON array of events or one JSON object per line. Limits are 8 MiB and 50,000 records. Prefer one completed run per export. The sample files contain invented data.

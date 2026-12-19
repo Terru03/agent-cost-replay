@@ -54,10 +54,32 @@ test('magnitude and order agree with hand-calculated synthetic runs', () => {
     assert.doesNotThrow(() => JSON.stringify(report));
   }
 });
+test('Markdown shows signed category changes without changing the total', () => {
+  const markdown = formatReport(compare(base), 'markdown');
+  assert.ok(markdown.includes('| Fresh input | 68000 | 0.17 | 0.1224 | -0.0476 |'));
+  assert.ok(markdown.includes('| Cache read | 144000 | 0.036 | 0.072 | +0.036 |'));
+  assert.ok(markdown.includes('Baseline 0.624 USD · Alternative 0.4524 USD · Change -0.1716 USD'));
+});
+test('Markdown retains a one-trillionth change even at high rates', () => {
+  const report = run(price('999999999999.999998', '999999999999.999999'));
+  assert.ok(
+    formatReport(report, 'markdown').includes(
+      '| Fresh input | 1 | 999999.999999999998 | 999999.999999999999 | +0.000000000001 |',
+    ),
+  );
+});
+test('Markdown distinguishes a missing rate from an unused category', () => {
+  const markdown = formatReport(run(price(null, '0')), 'markdown');
+  assert.ok(markdown.includes('| Fresh input | 1 | unpriced | 0.00 | unpriced |'));
+  assert.ok(markdown.includes('| Cache read | 0 | 0.00 | 0.00 | 0.00 |'));
+  const missing = formatReport(run(price('0', null)), 'markdown');
+  assert.ok(missing.includes('| Fresh input | 1 | 0.00 | unpriced | unpriced |'));
+});
 test('large values stay exact without floating point multiplication', () => {
   const text = JSON.stringify({ ...one, usage: { input_tokens: 9000000000000001, output_tokens: 0 } });
   const report = compare({ ...base, text, rates: price('111111111111.111111') });
   const raw = 9000000000000001n * 111111111111111111n;
+  assert.match(formatReport(report, 'markdown'), /^\| Fresh input \| .* \| 0\.00 \|$/m);
   assert.equal(
     report.totals.baseline,
     raw / 1000000000000n + '.' + String(raw % 1000000000000n).padStart(12, '0'),
